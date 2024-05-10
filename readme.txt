@@ -140,6 +140,9 @@ Please use **Reset Settings** button on Admin Menu page to reset menu configurat
 = Some options are not working =
 If you have the latest WordPress and plugin versions, and you still experience some issues, please contact us and report the issue.
 
+= How can I report security bugs? =
+You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/ag-custom-admin)
+
 == Screenshots ==
 
 1. Absolutely Glamorous Custom Admin provides many options for admin panel customization, and it's quite easy to use
