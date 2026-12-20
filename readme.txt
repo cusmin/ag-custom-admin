@@ -2,8 +2,8 @@
 Contributors: cusmin
 Tags: custom dashboard, custom menu, custom admin, custom login, white label
 Requires at least: 3.0
-Tested up to: 6.8.1
-Stable tag: 7.2.6
+Tested up to: 7.2
+Stable tag: 7.2.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.txt
 
@@ -153,6 +153,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Change Log ==
 
+= 7.2.7 =
+* Maintenance release
+
 = 7.2.6 =
 * Maintenance release
 
@@ -170,6 +173,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 [SEE ALL LOGS](https://plugins.svn.wordpress.org/ag-custom-admin/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 7.2.7 =
+* Maintenance release
 
 = 7.2.6 =
 * Maintenance release
