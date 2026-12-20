@@ -1480,19 +1480,6 @@ class AGCA{
         </style>
     <?php }
 
-        if($currentScreen->id == 'tools_page_ag-custom-admin/plugin'){
-            ?>
-            <div id="fb-root"></div>
-            <script>(function(d, s, id) {
-                    var js, fjs = d.getElementsByTagName(s)[0];
-                    if (d.getElementById(id)) return;
-                    js = d.createElement(s); js.id = id;
-                    js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.5&appId=765552763482314";
-                    fjs.parentNode.insertBefore(js, fjs);
-                }(document, 'script', 'facebook-jssdk'));</script>
-            <?php
-        }
-
         if(get_option('agca_menu_remove_client_profile')){
             remove_menu_page('profile.php');
         }
@@ -1964,9 +1951,6 @@ class AGCA{
         <div class="wrap">
             <div id="agca-header">
                 <h1 id="agca-title"><img src="<?php echo plugins_url( 'images/agca-logo.svg', __FILE__ ) ?>" /><span class="title">absolutely glamorous custom admin</span> <span class="version">(v<?php echo $this->sanitize_html($this->agca_version); ?>)</span></h1>
-                <div id="agca-social">
-                    <div class="fb-like" data-href="https://www.facebook.com/AG-Custom-Admin-892218404232342/timeline" data-layout="button" data-action="like" data-show-faces="true" data-share="true"></div>
-                </div>
             </div>
             <div id="agca_error_placeholder"></div>
             <div id="agca_news">&nbsp;</div><br />

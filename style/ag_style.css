@@ -28,10 +28,6 @@ agca-gray-secondary: #C5CECC;
     flex-wrap: wrap;
 }
 
-.tools_page_ag-custom-admin-plugin #agca-social {
-    align-self: flex-end;
-}
-
 .agca-clear {
     clear: both;
 }
