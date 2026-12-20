@@ -4,7 +4,7 @@ Plugin Name: AGCA - Custom Dashboard & Login Page
 Plugin URI: https://cusmin.com/agca
 Description: CHANGE: admin menu, login page, admin bar, dashboard widgets, custom colors, custom CSS & JS, logo & images
 Author: Cusmin
-Version: 7.2.5
+Version: 7.2.6
 Text Domain: ag-custom-admin
 Domain Path: /languages
 Author URI: https://cusmin.com/
@@ -28,7 +28,7 @@ Author URI: https://cusmin.com/
 $agca = new AGCA();
 
 class AGCA{
-    private $agca_version = "7.2.5";
+    private $agca_version = "7.2.6";
     private $colorizer = "";
     private $agca_debug = false;
     private $admin_capabilities;
@@ -120,7 +120,7 @@ class AGCA{
         load_plugin_textdomain( 'ag-custom-admin');
     }
 
-    // Add donate and support information
+    // Add settings and support links
     function jk_filter_plugin_links($links, $file)
     {
         if ( $file == plugin_basename(__FILE__) )
@@ -129,8 +129,6 @@ class AGCA{
                 $links[] = '<a href="tools.php?page=ag-custom-admin/plugin.php#general-settings">' . __('Settings', 'ag-custom-admin') . '</a>';
             }
             $links[] = '<a target="_blank" href="https://wordpress.org/support/plugin/ag-custom-admin">' . __('Support', 'ag-custom-admin') . '</a>';
-            $links[] = '<a target="_blank" href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-plugins-page">' . __('Upgrade', 'ag-custom-admin') . '</a>';
-            $links[] = '<a target="_blank" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=agca@cusmin.com&amount=10&item_name=Support+for+AGCA+Development">' . __('Donate', 'ag-custom-admin') . '</a>';
         }
         return $links;
     }
@@ -1968,7 +1966,6 @@ class AGCA{
                 <h1 id="agca-title"><img src="<?php echo plugins_url( 'images/agca-logo.svg', __FILE__ ) ?>" /><span class="title">absolutely glamorous custom admin</span> <span class="version">(v<?php echo $this->sanitize_html($this->agca_version); ?>)</span></h1>
                 <div id="agca-social">
                     <div class="fb-like" data-href="https://www.facebook.com/AG-Custom-Admin-892218404232342/timeline" data-layout="button" data-action="like" data-show-faces="true" data-share="true"></div>
-                    <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=agca@cusmin.com&amount=10&item_name=Support+for+AGCA+Development" target="_blank" class="agca-donate-btn" title="Please help us ensure future updates for AGCA. <br/><br/>We can't make them without your support.">Donate <span class="heart">❤</span></a>
                 </div>
             </div>
             <div id="agca_error_placeholder"></div>
@@ -2000,26 +1997,9 @@ class AGCA{
                     <li class="normal" ><a href="#admin-menu-settings" class="dashicons-before dashicons-editor-justify" title="<?php _e('Settings for main admin menu', 'ag-custom-admin')?>"><?php _e('Admin Menu', 'ag-custom-admin')?></a></li>
                     <li class="normal"><a href="#ag-colorizer-settings" class="dashicons-before dashicons-admin-appearance agca-invert-icon" title="<?php _e('Colorizer settings', 'ag-custom-admin')?>"><?php _e('Colorizer', 'ag-custom-admin')?></a></li>
                     <li class="normal"><a href="#ag-advanced" class="dashicons-before dashicons-welcome-learn-more" title="<?php _e('My custom scripts', 'ag-custom-admin')?>"><?php _e('Advanced', 'ag-custom-admin')?></a></li>
-                    <li class="normal upgrade"><a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-main-menu" target="_blank" title="<?php _e('Upgrade to Cusmin </br>to unlock all premium features', 'ag-custom-admin')?>"><img src="<?php echo plugins_url( 'images/cusmin-logo.svg', __FILE__ ) ?>" /><?php _e('Upgrade', 'ag-custom-admin')?></a></li>
 
-                    <li style="background:none;border:none;padding:0;"><a id="agca_donate_button" target="_blank" style="margin-left:8px" title="<?php _e('Enjoying AGCA? Help us further develop it and support it!', 'ag-custom-admin')?> " href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=agca@cusmin.com&amount=10&item_name=Support+for+AGCA+Development"><img alt="<?php _e('Donate', 'ag-custom-admin')?>" src="<?php echo $this->pluginUrl(); ?>images/donate-btn.png" /></a>
-                    </li>
                     <li style="background:none;border:none;padding:0;padding-left:10px;margin-top:-7px"></li>
                 </ul>
-                <a class="agca_advertising" href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-ad" target="_blank">
-                    <img class="cusmin-logo" src="<?php echo plugins_url( 'images/cusmin-logo.svg', __FILE__ ) ?>" alt="Cusmin" />
-                    <ul>
-                        <li><?php _e('Multiple sets of settings', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Reuse settings on other sites', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Drag & drop to reorder', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Advanced admin menu manager', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Advanced admin bar manager', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Custom admin menu icons', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Custom dashboard widgets', 'ag-custom-admin') ?></li>
-                        <li><?php _e('Create custom admin pages', 'ag-custom-admin') ?></li>
-                    </ul>
-                    <span class="unlock-features">Unlock all features</span>
-                </a>
                 <div class="agca-clear"></div>
                 <div id="section-cusmin" style="display:none;"><?php _e('All AGCA plugin\'s settings are disabled. Please use', 'ag-custom-admin')?> <a href="options-general.php?page=cusmin">Cusmin</a> <?php _e('plugin to manage these settings.', 'ag-custom-admin')?></div>
                 <div id="section_general" style="display:none" class="ag_section">
@@ -2055,11 +2035,6 @@ class AGCA{
                             </td>
                             <td>
                                 <div id="agca-affected-roles">Loading...</div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <p>Need to apply multiple configurations to multiple user groups/roles? <a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-configs#group-customizations" target="_blank">Upgrade to Cusmin</a></p>
                             </td>
                         </tr>
                         <?php
@@ -2102,14 +2077,6 @@ class AGCA{
                                     </ul>
                                     <ul>
                                         <li><a href="https://wordpress.org/support/view/plugin-reviews/ag-custom-admin" target="_blank"><span class="dashicons dashicons-star-filled"></span>&nbsp;&nbsp;<?php _e('Add your review on WordPress.org', 'ag-custom-admin'); ?></a> - <?php _e('add your review and rate us on WordPress.org', 'ag-custom-admin'); ?> </li>
-                                    </ul>
-                                    <ul>
-                                        <li><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=agca@cusmin.com&amount=10&item_name=Support+for+AGCA+Development" target="_blank"><span class="dashicons dashicons-heart"></span>&nbsp;&nbsp;<?php _e('Donate $10', 'ag-custom-admin'); ?></a> - <?php _e('to give your thanks for our hard work', 'ag-custom-admin'); ?> </li>
-                                    </ul>
-                                    <ul class="upgrade">
-                                        <li><a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-general" target="_blank">
-                                                <img class="cusmin-spinner" src="<?php echo plugins_url( 'images/cusmin-logo.svg', __FILE__ ) ?>" />
-                                                &nbsp;&nbsp;<span><?php _e('Upgrade to Cusmin', 'ag-custom-admin'); ?></span></a><span><?php _e('&nbsp;- unlock the ultimate branding experience', 'ag-custom-admin'); ?></span></li>
                                     </ul>
                                 </div>
                             </td>
@@ -2332,11 +2299,6 @@ class AGCA{
 
                         ?>
 
-                        <tr>
-                            <td>
-                                <p>Try the Cusmin admin bar editor instead: <a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-admin-bar#group-admin-bar" target="_blank"><br>Upgrade to Cusmin</a></p>
-                            </td>
-                        </tr>
                     </table>
                 </div>
 
@@ -2479,11 +2441,6 @@ class AGCA{
                         ));
 
                         ?>
-                        <tr>
-                            <td>
-                                <p>Create custom Dashboard Widgets<br><a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-widgets#group-dashboard-page" target="_blank">Upgrade to Cusmin</a></p>
-                            </td>
-                        </tr>
                     </table>
                 </div>
                 <div id="section_login_page" style="display:none" class="ag_section">
@@ -2587,11 +2544,6 @@ class AGCA{
                             'label'=>__('Hide "Lost password" link', 'ag-custom-admin'),
                         ));
                         ?>
-                        <tr>
-                            <td>
-                                <p>Add a custom login background image and apply more login page options: <a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-login#group-login-page" target="_blank">Upgrade to Cusmin</a></p>
-                            </td>
-                        </tr>
                     </table>
                 </div>
                 <?php
@@ -2641,11 +2593,6 @@ class AGCA{
                             'label'=>__('Front end: Remove Customize button', 'ag-custom-admin'),
                         ));
                         ?>
-                        <tr>
-                            <td>
-                                <p>Try Cusmin admin menu editor instead: <a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-menu#group-admin-menu" target="_blank"><br>Upgrade to Cusmin</a></p>
-                            </td>
-                        </tr>
 
                         <?php
                         $this->print_options_h3(__('Add New Menu Items', 'ag-custom-admin'));
@@ -2791,7 +2738,6 @@ class AGCA{
                         ?>
 
                     </table>
-                    <p>Need more Colorizer options? <a href="https://cusmin.com/upgrade-to-cusmin/?ref=agca-colorizer#group-custom-colors" target="_blank">Upgrade to Cusmin</a></p>
                     <input type="hidden" size="47" id="ag_colorizer_json" name="ag_colorizer_json" value="<?php echo $this->sanitize_html(get_option('ag_colorizer_json')); ?>" />
                     <div id="picker"></div>
                 </div>

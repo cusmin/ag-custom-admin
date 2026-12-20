@@ -42,8 +42,8 @@ class GeneralSettingsCest
             ->seeMenu('Login Page')
             ->seeMenu('Admin Menu')
             ->seeMenu('Colorizer')
-            ->seeMenu('Advanced')
-            ->seeMenu('Upgrade');
+            ->seeMenu('Advanced');
+        $I->dontSee('Upgrade', '#ag_main_menu');
     }
 
     public function test_areas(AcceptanceTester $I)
@@ -72,8 +72,8 @@ class GeneralSettingsCest
         $I->see('Report an issue');
         $I->see('Add a Review on WordPress.org');
         $I->see('Visit our support site');
-        $I->see('Donate');
-        $I->see('Upgrade to Cusmin');
+        $I->dontSee('Donate');
+        $I->dontSee('Upgrade to Cusmin');
 
         //TODO: Test click on links open link in a new tab
     }

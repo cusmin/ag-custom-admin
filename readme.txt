@@ -1,10 +1,9 @@
 === AGCA - Custom Dashboard & Login Page ===
 Contributors: cusmin
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=agca@cusmin.com&amount=10&item_name=Support+for+AGCA+Development
 Tags: custom dashboard, custom menu, custom admin, custom login, white label
 Requires at least: 3.0
-Tested up to: 6.5.2
-Stable tag: 7.2.5
+Tested up to: 6.8.1
+Stable tag: 7.2.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.txt
 
@@ -18,11 +17,6 @@ With this plugin you can easily customize WordPress **admin panel**, **login pag
 * **COLORIZER**: This tool is integrated with Absolutely Glamorous Custom Admin panel and can be used to change default WordPress admin panel colors, admin bar, admin menu, login page, backgrounds and text.
 * **BRANDING**: Brand your admin panel pages with custom content, colors, images and text.
 * **ADMIN PANEL OPTIONS**: There are dozens of other admin panel options used to improve WordPress UX on admin and login pages items like Dashboard widgets, Help and Screen options, WordPress logos, links, menus etc. See the full list down below.
-
-= Recommended =
-> <strong>[CUSMIN](https://cusmin.com/upgrade-to-cusmin/?ref=wporg-recommended)</strong><br>
-> Cusmin is the premium version of the Absolutely Glamorous Custom Admin with the advanced features for customization and branding. It's perfect for professionals, but can be also used on personal sites as well.<br><br>
-> Please check how this pro plugin can help you to completely [customize your WordPress dashboard](https://cusmin.com/blog/customize-wordpress-dashboard/?ref=wporg-recommended).<br><br>
 
 = General Settings =
 * Hide **Screen Options** menu
@@ -74,7 +68,7 @@ With this plugin you can easily customize WordPress **admin panel**, **login pag
 * Round corners on login boxes
 * Hide register and lost password links
 * Change hyperlink on register button
-	
+
 = Admin Menu Options =
 * Rename menu and sub-menu items
 * Hide menu and sub-menu items
@@ -87,9 +81,9 @@ With this plugin you can easily customize WordPress **admin panel**, **login pag
 * Add custom branding image above the admin menu
 * Add custom link to branding image
 * Change admin menu auto-folding settings
-	
+
 = Colorizer =
-* Change background and text colors on admin and login page	
+* Change background and text colors on admin and login page
 * Change admin menu colors
 * Change widget colors
 
@@ -97,9 +91,6 @@ With this plugin you can easily customize WordPress **admin panel**, **login pag
 * Add custom CSS
 * Add custom JavaScript
 * Export/import customizations settings
-
-> <strong>[PRO FEATURES](https://cusmin.com/upgrade-to-cusmin/?ref=wporg-pro)</strong><br>
-> If you need even more advanced customization options, please check our [PRO WordPress customizing plugin](https://cusmin.com/blog/customize-wordpress-dashboard/?ref=wporg-pro).<br><br>
 
 = Contact =
 For any additional help, please check our [FAQ](http://wordpress.org/extend/plugins/ag-custom-admin/faq/) and [SUPPORT](http://wordpress.org/support/plugin/ag-custom-admin) page.
@@ -162,6 +153,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Change Log ==
 
+= 7.2.6 =
+* Maintenance release
+
 = 7.2.5 =
 * Removed outdated session-related code
 
@@ -176,6 +170,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 [SEE ALL LOGS](https://plugins.svn.wordpress.org/ag-custom-admin/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 7.2.6 =
+* Maintenance release
 
 = 7.2.5 =
 * Removed outdated session-related code
