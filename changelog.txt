@@ -1,5 +1,11 @@
 == Change Log ==
 
+= 7.2.8 =
+* Fix custom admin titles containing HTML entities and special characters.
+* Fix custom greetings containing percent signs and display them in the admin bar.
+* Respect the WordPress Welcome panel visibility setting.
+* Thanks to Ertugrul Unal (@ertugrulunal) for contributing these fixes.
+
 = 7.2.3 =
 * Fixed bug with Welcome box not dismissing
 * Fixed bug with Welcome to WordPress showing on login page over logo

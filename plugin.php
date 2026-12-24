@@ -4,7 +4,7 @@ Plugin Name: AGCA - Custom Dashboard & Login Page
 Plugin URI: https://cusmin.com/agca
 Description: CHANGE: admin menu, login page, admin bar, dashboard widgets, custom colors, custom CSS & JS, logo & images
 Author: Cusmin
-Version: 7.2.7
+Version: 7.2.8
 Text Domain: ag-custom-admin
 Domain Path: /languages
 Author URI: https://cusmin.com/
@@ -28,7 +28,7 @@ Author URI: https://cusmin.com/
 $agca = new AGCA();
 
 class AGCA{
-    private $agca_version = "7.2.7";
+    private $agca_version = "7.2.8";
     private $colorizer = "";
     private $agca_debug = false;
     private $admin_capabilities;
@@ -65,7 +65,7 @@ class AGCA{
 
         add_action( 'customize_controls_enqueue_scripts',  array(&$this,'agca_customizer_php') );
 
-        add_action( 'admin_bar_menu', array(&$this, 'wp_admin_bar_my_custom_account_menu'), 11 );
+        add_action( 'admin_bar_menu', array(&$this, 'wp_admin_bar_my_custom_account_menu'), 9992 );
         add_action( 'updated_option', array(&$this, 'after_update_option'), 10, 3);
 
         /*Initialize properties*/
@@ -304,7 +304,7 @@ class AGCA{
             $customTitle = get_option('agca_custom_title');
             $customTitle = str_replace(self::PLACEHOLDER_BLOG,$blog,$customTitle);
             $customTitle = str_replace(self::PLACEHOLDER_PAGE,$page,$customTitle);
-            return htmlentities(strip_tags($customTitle));
+            return html_entity_decode(wp_strip_all_tags($customTitle), ENT_QUOTES, 'UTF-8');
         }
         return strip_tags($admin_title);
     }
@@ -1042,13 +1042,13 @@ class AGCA{
             if ( 0 != $user_id ) {
                 /* Add the "My Account" menu */
                 $avatar = get_avatar( $user_id, 28 );
-                $howdy = sprintf( __(get_option('agca_howdy').', %1$s'), $current_user->display_name );
+                $howdy = wp_strip_all_tags(get_option('agca_howdy')) . ', ' . $current_user->display_name;
                 $class = empty( $avatar ) ? '' : 'with-avatar';
 
                 $wp_admin_bar->add_menu( array(
                     'id' => 'my-account',
                     'parent' => 'top-secondary',
-                    'title' => htmlentities(strip_tags($howdy)) . $avatar,
+                    'title' => esc_html($howdy) . $avatar,
                     'href' => $profile_url,
                     'meta' => array(
                         'class' => $class,
@@ -1629,8 +1629,6 @@ class AGCA{
                         <?php
                         if(get_option('agca_dashboard_widget_welcome')==true){
                             ?>jQuery("#welcome-panel").css("display","none");<?php
-                        }else{
-                            ?> jQuery("#welcome-panel:not(.hidden)").css("display","block");<?php
                         }
                         if(get_option('agca_dashboard_widget_health_status')==true){
                             $this->remove_dashboard_widget('dashboard_site_health','normal');
