@@ -1,5 +1,9 @@
 == Change Log ==
 
+= 7.2.9 =
+* Regular security updates
+* Updated info page
+
 = 7.2.8 =
 * Fix custom admin titles containing HTML entities and special characters.
 * Fix custom greetings containing percent signs and display them in the admin bar.

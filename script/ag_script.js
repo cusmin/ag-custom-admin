@@ -44,11 +44,6 @@ if(window.location.href.indexOf(encodeURIComponent('ag-custom-admin/plugin.php')
             return false;
         }
         localStorage.setItem('agca-page', window.location.hash);
-        if(jQuery('#ag_main_menu a.selected').attr('href') !== window.location.hash){
-            if(window.location.hash !== ""){
-              //  jQuery("#ag_main_menu a[href='"+window.location.hash+"']").trigger('click');
-            }
-        }
     };
 }
 
@@ -396,8 +391,12 @@ function agcaApplyTooltip(){
                     });
                 });
             }
+            var title = jQuery(this).attr('title');
+            if (title) {
+                jQuery(this).data('agca-title', title);
+            }
             jQuery("#AGToolTipDiv")
-                .html(jQuery(this).attr('title'))
+                .text(jQuery(this).data('agca-title') || '')
                 .stop(true,true)
                 .fadeIn("fast");
             jQuery(this).removeAttr('title');
@@ -412,7 +411,7 @@ function agcaApplyTooltip(){
                     });
                 })
 
-            jQuery(this).attr('title', jQuery("#AGToolTipDiv").html());
+            jQuery(this).attr('title', jQuery(this).data('agca-title') || '');
         });
     }
 }
@@ -459,7 +458,7 @@ jQuery(document).ready(function(){
     jQuery("body").append("<div id='AGToolTipDiv'></div>");
 
     /*ToolTip*/
-    jQuery("label[title],.agca-donate-btn, li.upgrade a, a.feedback").each(agcaApplyTooltip);
+    jQuery("#agca_form label[title], #agca_form a.feedback").each(agcaApplyTooltip);
 
     /*SECTION FOCUS*/
     jQuery('.section_title').focus(function(){
@@ -467,9 +466,12 @@ jQuery(document).ready(function(){
 
 
     //check hashtag
-    if(document.location.hash !== ""){
-        jQuery("#ag_main_menu a[href='"+window.location.hash+"']").trigger('click')
-    };
+    var agcaHash = document.location.hash;
+    if (/^#[A-Za-z0-9_-]+$/.test(agcaHash)) {
+        jQuery("#ag_main_menu a").filter(function(){
+            return this.getAttribute('href') === agcaHash;
+        }).first().trigger('click');
+    }
 
     if(typeof isCusminActive !== 'undefined' && isCusminActive){
         hideAllSections();
@@ -831,7 +833,9 @@ function agcaChangeCheckBoxStyles(){
         if(jQuery(this).hasClass('visibility')){
             cls +=' visibility';
         }
-        jQuery(this).after('<div onClick="agcaCheckBoxOnClick(jQuery(this));" class="' + cls + '" title="'+jQuery(this).attr('title')+'"><div/>');
+        var box = jQuery('<div>').addClass(cls).attr('title', jQuery(this).attr('title') || null).append('<div/>');
+        box.on('click', function(){ agcaCheckBoxOnClick(jQuery(this)); });
+        jQuery(this).after(box);
     });
 
     /*radio*/
@@ -843,7 +847,9 @@ function agcaChangeCheckBoxStyles(){
             cls = "agca-radiobox checked";
         }
 
-        jQuery(this).after('<div onClick="agcaRadioBoxOnClick(jQuery(this));" value="'+jQuery(this).attr('value')+'" class="' + cls + '" title="'+jQuery(this).attr('title')+'"><div/>');
+        var radio = jQuery('<div>').addClass(cls).attr({ value: jQuery(this).attr('value') || null, title: jQuery(this).attr('title') || null }).append('<div/>');
+        radio.on('click', function(){ agcaRadioBoxOnClick(jQuery(this)); });
+        jQuery(this).after(radio);
     });
 }
 

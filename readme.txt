@@ -3,7 +3,7 @@ Contributors: cusmin
 Tags: custom dashboard, custom menu, custom admin, custom login, white label
 Requires at least: 3.0
 Tested up to: 7.2
-Stable tag: 7.2.8
+Stable tag: 7.2.9
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.txt
 
@@ -157,6 +157,10 @@ Thanks to [Ertugrul Unal (@ertugrulunal)](https://profiles.wordpress.org/ertugru
 
 == Change Log ==
 
+= 7.2.9 =
+* Regular security updates
+* Updated info page
+
 = 7.2.8 =
 * Fix custom admin titles containing HTML entities and special characters.
 * Fix custom greetings containing percent signs and display them in the admin bar.
@@ -184,6 +188,9 @@ Thanks to [Ertugrul Unal (@ertugrulunal)](https://profiles.wordpress.org/ertugru
 [SEE ALL LOGS](https://plugins.svn.wordpress.org/ag-custom-admin/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 7.2.9 =
+Maintenance release.
 
 = 7.2.8 =
 * Fixes admin title, greeting and Welcome panel behavior.
